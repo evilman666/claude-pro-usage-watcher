@@ -141,6 +141,29 @@
     sub.textContent = text;
   }
 
+  // Hide claude.ai's own "approaching weekly limit" banners; the badge replaces them.
+  // Only the warning wording is matched, so "limit reached" notices stay visible.
+  const HIDE_NATIVE_WARNINGS = true;
+  const WARN_RE = /approaching\b.*\blimit|used \d+(\.\d+)?% of your\b.*\blimit/i;
+  let scanQueued = false;
+  function scanBanners() {
+    scanQueued = false;
+    for (const b of document.querySelectorAll('[data-cds="Banner"]')) {
+      const card = b.closest("[data-cds-dock-card]") || b;
+      const warn = WARN_RE.test(b.textContent || "");
+      if (warn !== card.hasAttribute("data-up-hidden")) card.toggleAttribute("data-up-hidden", warn);
+    }
+  }
+  function queueScan() {
+    if (scanQueued) return;
+    scanQueued = true;
+    requestAnimationFrame(scanBanners);
+  }
+  if (HIDE_NATIVE_WARNINGS) {
+    new MutationObserver(queueScan).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+    queueScan();
+  }
+
   function sendToHook(msg) {
     window.postMessage(Object.assign({ source: "usage-pacer-cs" }, msg), window.location.origin);
   }

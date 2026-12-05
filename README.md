@@ -10,6 +10,8 @@ Small badge (bottom-right of claude.ai) showing how much of your weekly usage yo
 - Over pace shows as a negative, red, larger number.
 - A 1px bar along the bottom edge shows the rolling 5-hour window's usage (green under 60%, amber under 85%, red above). It hides when no 5-hour window is active. The details list its % and reset time.
 
+- claude.ai's own "Approaching weekly usage limit" / "You've used 85% of your weekly limit" banners are hidden, since the badge covers them. "Limit reached" notices stay. To keep the native banners, set `HIDE_NATIVE_WARNINGS = false` in `content.js`.
+
 ## Install (Brave)
 
 1. Unzip, then open `brave://extensions` and turn on Developer mode.
