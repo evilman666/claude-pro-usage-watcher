@@ -56,3 +56,5 @@
 #usage-pacer .up-bar div { height: 100%; width: 0; background: #34d399; }
 #usage-pacer .up-bar[data-level="low"] div { background: #fbbf24; }
 #usage-pacer .up-bar[data-level="over"] div { background: #f87171; }
+/* claude.ai's own usage-warning banners (see HIDE_NATIVE_WARNINGS in content.js). */
+[data-up-hidden] { display: none !important; }
