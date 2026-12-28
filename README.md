@@ -23,15 +23,20 @@ Small badge (bottom-right of claude.ai) showing how much of your weekly usage yo
 
 Needs Firefox or Floorp 128+ (for MAIN-world content scripts). Firefox uses `manifest.firefox.json`; the code is shared.
 
-`./build-firefox.sh` writes `usage-pacer-firefox.zip`; `./build-firefox.sh --xpi` writes the same package as `usage-pacer-firefox.xpi`. Both are unsigned.
+Signed (recommended, stays installed after a restart):
+1. Download the signed `.xpi` from the [Releases page](https://github.com/evilman666/claude-pro-usage-watcher/releases). If Firefox offers to install it straight away, accept and skip step 2.
+2. Open `about:addons` > gear > Install Add-on From File, and pick the `.xpi`.
 
-Temporary (any build, lasts until restart):
-1. Run `./build-firefox.sh` (or copy the files and rename `manifest.firefox.json` to `manifest.json` in a separate folder).
-2. Open `about:debugging#/runtime/this-firefox`, click Load Temporary Add-on, and pick `manifest.json` from that folder (or the zip).
+The signed add-on does not update itself. To update, install the newer `.xpi` the same way.
 
-Permanent: the add-on is unsigned, so release Firefox rejects it. Either use Floorp/Developer Edition/Nightly/ESR with `xpinstall.signatures.required` set to `false` in `about:config` and install the zip from `about:addons` > gear > Install Add-on From File, or sign it for self-distribution via addons.mozilla.org (unlisted).
+From source (unsigned):
+1. Run `./build-firefox.sh` to write `usage-pacer-firefox.zip`, or `./build-firefox.sh --xpi` to write the same package as `usage-pacer-firefox.xpi`.
+2. To try it until the next restart, open `about:debugging#/runtime/this-firefox`, click Load Temporary Add-on, and pick the built file.
+3. To keep an unsigned build installed, use Floorp/Developer Edition/Nightly/ESR with `xpinstall.signatures.required` set to `false` in `about:config`, then install the file from `about:addons` as above. Release Firefox rejects unsigned builds.
 
-Check the add-on has access to claude.ai under `about:addons` > Weekly Usage Pacer > Permissions. Then continue from step 3 above.
+To sign a new version, raise `version` in `manifest.firefox.json`, build, and submit the file at addons.mozilla.org with "On your own" distribution. Then attach the signed `.xpi` to a GitHub release.
+
+Check the add-on has access to claude.ai under `about:addons` > Weekly Usage Pacer > Permissions. Then continue from step 3 of the Brave instructions.
 
 ## Sub-1% estimate
 
