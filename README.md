@@ -23,6 +23,8 @@ Small badge (bottom-right of claude.ai) showing how much of your weekly usage yo
 
 Needs Firefox or Floorp 128+ (for MAIN-world content scripts). Firefox uses `manifest.firefox.json`; the code is shared.
 
+`./build-firefox.sh` writes `usage-pacer-firefox.zip`; `./build-firefox.sh --xpi` writes the same package as `usage-pacer-firefox.xpi`. Both are unsigned.
+
 Temporary (any build, lasts until restart):
 1. Run `./build-firefox.sh` (or copy the files and rename `manifest.firefox.json` to `manifest.json` in a separate folder).
 2. Open `about:debugging#/runtime/this-firefox`, click Load Temporary Add-on, and pick `manifest.json` from that folder (or the zip).
